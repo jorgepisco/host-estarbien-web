@@ -1,0 +1,71 @@
+<!-- src/app/home/home.component.html -->
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Tu Bienestar es Nuestra Prioridad</h1>
+      <p class="hero-subtitle">Descubre una nueva forma de cuidar tu salud física y mental</p>
+      <div class="hero-buttons">
+        <button routerLink="/registro" class="btn-primary">Comienza Ahora</button>
+        <button class="btn-secondary">Conoce Más</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="wellness-graphic">
+        <span class="wellness-icon">🌱</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <div class="container">
+      <h2 class="section-title">Nuestros Servicios de Bienestar</h2>
+      <p class="section-subtitle">Todo lo que necesitas para una vida saludable</p>
+      
+      <div class="services-grid">
+        @for (service of services; track service) {
+        <div class="service-card" [style.border-top-color]="service.color">
+            <div class="service-icon" [style.background-color]="service.color + '20'">
+            {{ service.icon }}
+            </div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <a href="#" class="service-link">Saber más →</a>
+        </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>¿Listo para mejorar tu calidad de vida?</h2>
+        <p>Únete a miles de personas que ya están transformando su bienestar</p>
+        <button routerLink="/registro" class="cta-button">Regístrate Gratis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Lo que dicen nuestros usuarios</h2>
+      <div class="testimonials-grid">
+        @for (testimonial of testimonials; track testimonial) {
+          <div class="testimonial-card">
+            <div class="stars">
+              @for (star of [1,2,3,4,5]; track star) {
+                <span>⭐</span>
+              }
+            </div>
+            <p class="testimonial-comment">"{{ testimonial.comment }}"</p>
+            <p class="testimonial-author">- {{ testimonial.name }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</div>
